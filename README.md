@@ -1,15 +1,8 @@
-# Security Assessment — h2region.vercel.app (pre-launch)
+# Security Assessment h2region.vercel.app 
 
-**Date:** 2026-08-16
-**Scope:** https://h2region.vercel.app + its Supabase backend (https://acfvvdgqldkhyambatzv.supabase.co)
-**Authorization:** Provided by project admin (test credentials supplied). Non-destructive tests; benign probe rows created in `comments` are listed in §Cleanup.
-**Assessor:** Red-team operator (parrot OS)
 
 ---
 
-## Executive summary
-
-The application is a Next.js (Vercel) frontend backed by Supabase (PostgREST + GoTrue v2.195.0). The two API errors you saw are real bugs that will block go-live, and testing uncovered **one critical exposure**: the `comments` table allows **fully unauthenticated reads and writes**, including inserting comments that impersonate any user. A secondary high finding is permissive CORS on the REST API that lets *any website* drive those writes cross-origin.
 
 | # | Finding | Severity | Status |
 |---|---------|----------|--------|
@@ -27,7 +20,7 @@ The application is a Next.js (Vercel) frontend backed by Supabase (PostgREST + G
 | 12 | Unvalidated `redirect_to` in email flows + hardcoded `localhost:3000` confirmation redirect (token theft / broken signup) | High | Confirmed |
 | 13 | Public bucket hosts attacker-controlled `.html`/`.svg` (attachment-neutralized, phishing/malware distribution) | Medium | Confirmed |
 
-**Not vulnerable (tested):** classic SQLi (PostgREST parameterized + Cloudflare WAF), JWT alg-confusion/`none`, HS256 forgery, `capgkey`/alternate-header bypass, RPC function guessing, GraphQL (disabled), OpenAPI (gated), storage path traversal, Next.js image SSRF, source maps, SSR data leaks, anon writes to `works`/`profiles`, avatar-bucket uploads.
+
 
 ---
 
@@ -241,26 +234,6 @@ No IDOR found on UPDATE/DELETE for `works`/`comments`/`profiles` (ownership enfo
 
 ---
 
-## Cleanup required (leftover probe artifacts — I could not delete these)
-
-RLS/storage denied deletion. Please have the admin remove:
-
-**Comments** (all on work `d17559ed-c576-4647-a8c3-e2c0cfa97324`):
-| id | content | user_id |
-|----|---------|---------|
-| `3baee4fb-d218-400e-a7ad-9a18c19a8d7f` | security-probe-probe_1786835348 | NULL |
-| `462719c6-411c-4869-8704-6eb026ca3b47` | spoof-probe-probe_1786835368 | 5f185ee6-… |
-| `1d81f15d-37de-495e-b18c-56c25eb8f1cd` | EVIDENCE-spoof-probe | 5f185ee6-… |
-| `4fa16429-fc52-4ea2-800d-ba93578df768` | auth-spoof-probe | 5f185ee6-… |
-
-```sql
-DELETE FROM public.comments WHERE id IN (
-  '3baee4fb-d218-400e-a7ad-9a18c19a8d7f',
-  '462719c6-411c-4869-8704-6eb026ca3b47',
-  '1d81f15d-37de-495e-b18c-56c25eb8f1cd',
-  '4fa16429-fc52-4ea2-800d-ba93578df768'
-);
-```
 
 **Storage objects** (bucket `works`, folder `works/b558109f-71d3-485a-a4bb-cb063eed25dd/` — remove from dashboard/SQL, owner-delete is broken):
 - `1786860575.html` (XSS marker)
@@ -270,12 +243,3 @@ DELETE FROM public.comments WHERE id IN (
 
 **Redirect_to test accounts** (throwaway, created to verify the `redirect_to` parameter): `redir2_1786861288@outlook.com` (id `1e0ceda5-d877-402e-9280-7291ed9bd119`) and one `redir_*@outlook.com` from the recover probe — safe to remove from `auth.users`.
 
-## Evidence
-- `evidence/01-comments-read.json` — anon full read of comments
-- `evidence/02-comments-insert-spoof.json` — anon insert with spoofed user_id (HTTP 201)
-- `evidence/03-errors-and-cors.txt` — PGRST200 + 42501 reproductions + CORS headers
-- `evidence/04-probes-to-cleanup.json` — probe rows for removal
-- `evidence/05-auth-abuse.txt` — OTP no-rate-limit proof + duplicate-signup UUID proof
-- `evidence/06-storage-exposure.txt` — public bucket listing + unauth file reads (pdf/py)
-- `evidence/07-final-repros.txt` — byte-for-byte PGRST200 repro, unvalidated `redirect_to` proof, `localhost:3000` hardcode, SVG attachment headers
-- Recon artifacts in `/tmp/opencode/h2region/` (JS bundles, extracted key/config, session token)
