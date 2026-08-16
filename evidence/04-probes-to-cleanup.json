@@ -1,0 +1,21 @@
+== probe rows left in DB (cleanup required by admin) ==
+[
+    {
+        "id": "3baee4fb-d218-400e-a7ad-9a18c19a8d7f",
+        "content": "security-probe-probe_1786835348",
+        "user_id": null,
+        "created_at": "2026-08-15T23:09:14.768927+00:00"
+    },
+    {
+        "id": "462719c6-411c-4869-8704-6eb026ca3b47",
+        "content": "spoof-probe-probe_1786835368",
+        "user_id": "5f185ee6-d253-4634-986b-a6fed0ca83e5",
+        "created_at": "2026-08-15T23:09:35.152747+00:00"
+    },
+    {
+        "id": "1d81f15d-37de-495e-b18c-56c25eb8f1cd",
+        "content": "EVIDENCE-spoof-probe",
+        "user_id": "5f185ee6-d253-4634-986b-a6fed0ca83e5",
+        "created_at": "2026-08-15T23:12:35.461865+00:00"
+    }
+]

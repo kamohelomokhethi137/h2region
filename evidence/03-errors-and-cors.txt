@@ -1,0 +1,14 @@
+== PGRST200 reproduction (comments.user_id has no FK) ==
+{"code":"PGRST200","details":"Searched for a foreign key relationship between 'comments' and 'profiles' in the schema 'public', but no matches were found.","hint":null,"message":"Could not find a relationship between 'comments' and 'profiles' in the schema cache"}
+HTTP 400
+
+== bookmarks anon (42501) ==
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.bookmarks TO anon;","message":"permission denied for table bookmarks"}
+HTTP 401
+
+== CORS ==
+HTTP/2 200 
+access-control-allow-origin: *
+access-control-allow-headers: apikey,authorization,content-type
+access-control-allow-methods: GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT
+access-control-max-age: 3600

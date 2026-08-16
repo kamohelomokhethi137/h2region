@@ -1,0 +1,9 @@
+== storage bucket 'works' is publicly listable+readable (anon) ==
+  user 5f185ee6-d253-4634-986b-a6fed0ca83e5 -> 1786403028974.pdf 166401 application/pdf
+  user 5f185ee6-d253-4634-986b-a6fed0ca83e5 -> 1786405663697.pdf 166401 application/pdf
+  user 04149c71-604a-4fc6-bf72-99244e279b5d -> 1786833873994.pdf 195724 application/pdf
+  user b558109f-71d3-485a-a4bb-cb063eed25dd -> 1786834110625.py 1183 text/x-python
+
+== arbitrary-extension file served publicly (no auth) ==
+GET public works/.../1786834110625.py -> HTTP 200 text/x-python 1183b
+GET public works/.../1786403028974.pdf -> HTTP 200 application/pdf 166401b

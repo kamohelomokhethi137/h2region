@@ -1,0 +1,79 @@
+== target ==
+URL: https://h2region.vercel.app (Next.js on Vercel)
+Supabase: https://acfvvdgqldkhyambatzv.supabase.co
+Publishable key (from JS bundle 2u94rugfbeoj_.js): sb_publishable_clpxGVImd912tVjFunwdug_gtBRvQqr
+GoTrue: v2.195.0
+
+== comments table (anon, readable) ==
+[
+    {
+        "id": "474c8fa7-e40e-4f69-8184-dc349060225b",
+        "work_id": "d17559ed-c576-4647-a8c3-e2c0cfa97324",
+        "user_id": null,
+        "content": "test",
+        "author_name": "test",
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-13T18:29:39.742606+00:00"
+    },
+    {
+        "id": "7eb4ff2e-a534-4cd9-bd55-46e61fe5c7bc",
+        "work_id": "d17559ed-c576-4647-a8c3-e2c0cfa97324",
+        "user_id": null,
+        "content": "wewewe",
+        "author_name": "weew",
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-13T18:30:03.9212+00:00"
+    },
+    {
+        "id": "c460caba-3922-4aaf-a621-40727d5aad96",
+        "work_id": "8d13a822-df43-45ae-bd18-c6c25f27b69a",
+        "user_id": "04149c71-604a-4fc6-bf72-99244e279b5d",
+        "content": "ddgdg",
+        "author_name": null,
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-15T22:45:36.808945+00:00"
+    },
+    {
+        "id": "f29d2060-b758-469b-8fa7-a71b54525393",
+        "work_id": "8d13a822-df43-45ae-bd18-c6c25f27b69a",
+        "user_id": "04149c71-604a-4fc6-bf72-99244e279b5d",
+        "content": "ffsfsf",
+        "author_name": null,
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-15T22:46:07.813429+00:00"
+    },
+    {
+        "id": "11442c55-9d3f-4ddf-9a94-9ec0900239d4",
+        "work_id": "8d13a822-df43-45ae-bd18-c6c25f27b69a",
+        "user_id": "b558109f-71d3-485a-a4bb-cb063eed25dd",
+        "content": "wfwffdfdfdfdf",
+        "author_name": null,
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-15T22:49:48.03568+00:00"
+    },
+    {
+        "id": "3baee4fb-d218-400e-a7ad-9a18c19a8d7f",
+        "work_id": "d17559ed-c576-4647-a8c3-e2c0cfa97324",
+        "user_id": null,
+        "content": "security-probe-probe_1786835348",
+        "author_name": null,
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-15T23:09:14.768927+00:00"
+    },
+    {
+        "id": "462719c6-411c-4869-8704-6eb026ca3b47",
+        "work_id": "d17559ed-c576-4647-a8c3-e2c0cfa97324",
+        "user_id": "5f185ee6-d253-4634-986b-a6fed0ca83e5",
+        "content": "spoof-probe-probe_1786835368",
+        "author_name": "Michael",
+        "reply_to": null,
+        "is_reply": false,
+        "created_at": "2026-08-15T23:09:35.152747+00:00"
+    }
+]

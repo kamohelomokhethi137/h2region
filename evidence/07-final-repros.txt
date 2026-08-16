@@ -1,0 +1,18 @@
+== EXACT supabase-js query reproduction (PGRST200) ==
+select=*,profiles:user_id(full_name,email)  (whitespace stripped from app template literal)
+{"code":"PGRST200","details":"Searched for a foreign key relationship between 'comments' and 'user_id' in the schema 'public', but no matches were found.","hint":null,"message":"Could not find a relationship between 'comments' and 'user_id' in the schema cache"}
+HTTP 400
+
+
+== redirect_to accepted unvalidated (recover + signup) ==
+{}
+[HTTP 200]
+
+== app hardcodes emailRedirectTo localhost:3000 ==
+chunk 2zjikj07x25a9.js: signUp(... emailRedirectTo: "http://localhost:3000/dashboard")
+
+== SVG served with attachment (no inline XSS) ==
+HTTP/2 200 
+content-type: image/svg+xml
+content-disposition: attachment
+x-content-type-options: nosniff

@@ -1,0 +1,10 @@
+== OTP verify endpoint: 5 rapid attempts -> all 403, NO 429 rate-limit ==
+attempt 1 -> HTTP 403 {"code":403,"error_code":"otp_expired","msg":"Token has expired or is invalid"}
+attempt 2 -> HTTP 403 {"code":403,"error_code":"otp_expired","msg":"Token has expired or is invalid"}
+attempt 3 -> HTTP 403 {"code":403,"error_code":"otp_expired","msg":"Token has expired or is invalid"}
+attempt 4 -> HTTP 403 {"code":403,"error_code":"otp_expired","msg":"Token has expired or is invalid"}
+attempt 5 -> HTTP 403 {"code":403,"error_code":"otp_expired","msg":"Token has expired or is invalid"}
+
+== duplicate signup same email -> new UUID each time ==
+signup -> 44bd70f2-25a2-4dc6-bcd6-47ef38b537b7 | role= '' | identities= 0
+signup -> 28fe32c4-9adf-4e2c-ac6c-a018210bdf19 | role= '' | identities= 0
